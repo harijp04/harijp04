@@ -14,7 +14,7 @@
 <p align="center"><img src="./assets/projects-header.svg" alt="[ FEATURED PROJECTS ]" width="100%" /><img src="./assets/projects-panel.svg" alt="Featured Projects" width="100%" /></p>
 <p align="center"><img src="./assets/metrics-header.svg" alt="[ METRICS ]" width="100%" /></p>
 <p align="center"><img src="./assets/stats.svg" alt="GitHub Stats" width="49%" /><img src="./assets/languages.svg" alt="Top Languages" width="49%" /></p>
-<p align="center"><img src="./assets/contributions-header.svg" alt="[ CONTRIBUTIONS ]" width="100%" /><img src="./assets/snake-dark.svg" alt="Contribution Snake" width="100%" /></p>
+<p align="center"><img src="./assets/contributions-header.svg" alt="[ CONTRIBUTIONS ]" width="100%" /><img src="./assets/pacman-dark.svg" alt="Pac-Man & Ghost" width="100%" /></p>
 <p align="center"><img src="./assets/reachme-header.svg" alt="[ REACH ME ]" width="100%" /></p>
 <p align="center">
   <a href="https://github.com/harijp04"><img src="./assets/github.svg" alt="GitHub" width="23%" /></a>
