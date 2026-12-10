@@ -1,0 +1,11 @@
+<svg viewBox="0 0 900 130" width="900" height="130" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="288" height="130" rx="12" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="20" y="32" fill="#818cf8" font-family="Inter, sans-serif" font-size="14" font-weight="700">Web &amp; Offensive Security</text>
+  <text x="20" y="58" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Web app testing, vulnerability</text><text x="20" y="76" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">assessment, and CTF exploitation</text><text x="20" y="94" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">with Burp Suite, Nmap &amp; Wireshark.</text>
+  <rect x="306" y="0" width="288" height="130" rx="12" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="326" y="32" fill="#818cf8" font-family="Inter, sans-serif" font-size="14" font-weight="700">Cloud &amp; DevSecOps</text>
+  <text x="326" y="58" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Containerized workflows and</text><text x="326" y="76" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">cloud infrastructure tooling using</text><text x="326" y="94" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">AWS, Docker, Linux, Git &amp; Maven.</text>
+  <rect x="612" y="0" width="288" height="130" rx="12" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="632" y="32" fill="#818cf8" font-family="Inter, sans-serif" font-size="14" font-weight="700">Quantum-ML &amp; Forensics</text>
+  <text x="632" y="58" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Hybrid quantum-classical IDS</text><text x="632" y="76" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">(Q_Harvest with PennyLane) and</text><text x="632" y="94" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">raw-disk magic-byte file carving.</text>
+</svg>

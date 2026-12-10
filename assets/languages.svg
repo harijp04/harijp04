@@ -1,0 +1,8 @@
+<svg viewBox="0 0 440 165" width="440" height="165" xmlns="http://www.w3.org/2000/svg">
+  <rect width="440" height="165" rx="12" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="22" y="32" fill="#818cf8" font-family="Inter, sans-serif" font-size="14" font-weight="700">Top Languages</text>
+  <rect x="22" y="50" width="396" height="12" rx="6" fill="#0b1120"/><rect x="22" y="50" width="270" height="12" rx="6" fill="#22d3ee"/><rect x="292" y="50" width="80" height="12" fill="#818cf8"/><rect x="372" y="50" width="46" height="12" rx="6" fill="#94a3b8"/>
+  <circle cx="30" cy="92" r="5" fill="#22d3ee"/><text x="42" y="96" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12">Python (68%)</text>
+  <circle cx="30" cy="118" r="5" fill="#818cf8"/><text x="42" y="122" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12">Java (20%)</text>
+  <circle cx="30" cy="144" r="5" fill="#94a3b8"/><text x="42" y="148" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12">Shell / Config (12%)</text>
+</svg>
