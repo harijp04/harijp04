@@ -1,4 +1,5 @@
-import json, os, urllib.request
+import json, os, re, urllib.request
+from datetime import date
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "harijp04")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -7,7 +8,8 @@ if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
 def fetch(u, data=None):
-    req = urllib.request.Request(u, data=data, headers=HEADERS)
+    headers = {**HEADERS, 'Content-Type': 'application/json'} if data is not None else HEADERS
+    req = urllib.request.Request(u, data=data, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode())
 
@@ -34,28 +36,48 @@ for i, (k, v) in enumerate(top):
     leg.append(f'<circle cx="30" cy="{y-4}" r="5" fill="{c}"/><text x="42" y="{y}" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="12">{k} ({p*100:.1f}%)</text>')
 open("assets/languages.svg", "w").write(f"""<svg viewBox="0 0 440 165" width="440" height="165" xmlns="http://www.w3.org/2000/svg"><rect width="440" height="165" rx="12" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/><text x="22" y="32" fill="#818cf8" font-family="Inter, sans-serif" font-size="14" font-weight="700">Top Languages</text><rect x="22" y="50" width="396" height="12" rx="6" fill="#0b1120"/>{"".join(bars)}{"".join(leg)}</svg>""")
 
-weeks = []
-if TOKEN:
-    q = json.dumps({"query": f'query {{ user(login: "{USERNAME}") {{ contributionsCollection {{ contributionCalendar {{ weeks {{ contributionDays {{ contributionCount }} }} }} }} }} }}'}).encode()
-    res = fetch("https://api.github.com/graphql", data=q)
-    weeks = res.get("data", {}).get("user", {}).get("contributionsCollection", {}).get("contributionCalendar", {}).get("weeks", [])
+if not TOKEN:
+    raise SystemExit("A GitHub token is required for the contribution calendar.")
 
-cols, rows = len(weeks) or 52, 7
+query = """
+query($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      contributionCalendar {
+        weeks {
+          contributionDays { date contributionCount color }
+        }
+      }
+    }
+  }
+}
+"""
+q = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode()
+res = fetch("https://api.github.com/graphql", data=q)
+if res.get("errors"):
+    raise SystemExit("GitHub rejected the contribution calendar query; keeping the previous animation.")
+weeks = res.get("data", {}).get("user", {}).get("contributionsCollection", {}).get("contributionCalendar", {}).get("weeks")
+if not weeks or not all(week.get("contributionDays") for week in weeks):
+    raise SystemExit("GitHub returned no contribution calendar; keeping the previous animation.")
+
 cell, gap, pad_x, pad_y = 12, 3, 24, 34
 step = cell + gap
-w, h = pad_x * 2 + cols * step - gap, pad_y + rows * step + 22
-grid_pal = ["#131c31", "#1e3a8a", "#3b82f6", "#06b6d4", "#22d3ee"]
-
+w, h = pad_x * 2 + len(weeks) * step - gap, pad_y + 7 * step + 33
 rects = []
-for c in range(cols):
-    days = weeks[c]["contributionDays"] if weeks else []
-    for r in range(rows):
-        cnt = days[r]["contributionCount"] if r < len(days) else 0
-        lvl = 0 if cnt == 0 else (1 if cnt <= 2 else (2 if cnt <= 5 else (3 if cnt <= 9 else 4)))
+for c, week in enumerate(weeks):
+    for day in week["contributionDays"]:
+        day_date = date.fromisoformat(day["date"])
+        r = (day_date.weekday() + 1) % 7  # GitHub's columns begin on Sunday.
+        cnt = day["contributionCount"]
+        color = day["color"]
+        if type(cnt) is not int or cnt < 0 or not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+            raise SystemExit("Invalid contribution data; keeping the previous animation.")
         x, y = pad_x + c * step, pad_y + r * step
-        rects.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{grid_pal[lvl]}"/>')
+        fill = color if cnt else "#131c31"
+        rects.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"><title>{day_date}: {cnt} contributions</title></rect>')
 
-row_y = pad_y + 3 * step + 6
+# Keep animation in its own lane so it cannot hide any contribution cells.
+row_y = pad_y + 7 * step + 12
 pac_path = f"M {pad_x},{row_y} L {w - pad_x},{row_y}"
 pacman_svg = f"""<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg">
   <rect width="{w}" height="{h}" rx="12" fill="#111a2e" stroke="#1e293b" stroke-width="1.5"/>
